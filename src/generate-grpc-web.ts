@@ -224,7 +224,7 @@ export function addGrpcWebMisc(ctx: Context, hasClientStreaming: boolean, hasSer
   `);
   chunks.push(code`type UnaryMethodDefinitionish = UnaryMethodDefinitionishR;`);
 
-  if (hasClientStreaming) {
+  if (hasClientStreaming || hasServerStreaming) {
     chunks.push(code`
     interface MethodDefinitionishR extends ${grpc}.MethodDefinition<any, any> { requestStream: any; responseStream: any; }
 `);
@@ -329,7 +329,7 @@ function generateGrpcWebRpcType(ctx: Context, hasClientStreaming: boolean, hasSe
 function generateGrpcWebImpl(ctx: Context, hasClientStreaming: boolean, hasServerStreaming: boolean): Code {
   const ctxOptions = ctx.options;
   const streamTransport =
-    hasClientStreaming || hasClientStreaming ? code`streamingTransport?: ${grpc}.TransportFactory,` : '';
+    hasClientStreaming || hasServerStreaming ? code`streamingTransport?: ${grpc}.TransportFactory,` : '';
   const options = code`
     {
       transport?: ${grpc}.TransportFactory,

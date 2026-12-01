@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package rpx;
+
+// A service whose only streaming method is server-streaming. With no
+// client-streaming method in the file, the generated grpc-web code must still
+// declare MethodDefinitionish and the streamingTransport option.
+service DashState {
+  rpc UserSettings(Empty) returns (DashUserSettingsState);
+  rpc ActiveUserSettingsStream(Empty) returns (stream DashUserSettingsState);
+}
+
+message DashUserSettingsState {
+  string email = 1;
+}
+
+message Empty {}
