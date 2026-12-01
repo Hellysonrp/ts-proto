@@ -1,3 +1,11 @@
+## [1.182.2](https://github.com/Hellysonrp/ts-proto/compare/v1.182.1...v1.182.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **backport:** wrappers not generated for Timestamp ([#1256](https://github.com/Hellysonrp/ts-proto/issues/1256)) ([97f7e65](https://github.com/Hellysonrp/ts-proto/commit/97f7e656cefe249f52e113ecfcd616761fb05b22)), closes [#1254](https://github.com/Hellysonrp/ts-proto/issues/1254)
+* declare grpc-web stream types for server-streaming-only services ([4d751ed](https://github.com/Hellysonrp/ts-proto/commit/4d751ed7112882c6442e27e29b17bc844d9f10b1))
+
 ## [1.182.1](https://github.com/Hellysonrp/ts-proto/compare/v1.182.0...v1.182.1) (2025-10-20)
 
 
